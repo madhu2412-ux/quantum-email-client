@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta http-equiv="refresh" content="0; url=login.html"/>
+<title>Quantum Mail</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="loader"><div class="loader-circle"></div></div>
+<script>
+  if (localStorage.getItem("username")) location.replace("dashboard.html");
+  else location.replace("login.html");
+</script>
+</body>
+</html>

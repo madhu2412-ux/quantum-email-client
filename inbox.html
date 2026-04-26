@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Inbox — Quantum Mail</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="inbox">
+<div id="loader"><div class="loader-circle"></div></div>
+
+<div class="app">
+  <aside class="sidebar"></aside>
+  <section class="main">
+    <header class="topbar"></header>
+    <div class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Inbox</h1>
+          <p class="page-subtitle">All your encrypted incoming messages.</p>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip active" onclick="filterChip(this,'all')">All</span>
+        <span class="chip" onclick="filterChip(this,'unread')">Unread</span>
+        <span class="chip" onclick="filterChip(this,'today')">Today</span>
+        <span class="chip" onclick="filterChip(this,'starred')">Starred</span>
+      </div>
+
+      <div class="inbox-split">
+        <div class="mail-list">
+          <div class="mail-list-header">
+            <span>Messages</span>
+            <span style="margin-left:auto">Sorted by date</span>
+          </div>
+          <div id="emails" class="mail-list-scroll"></div>
+        </div>
+        <div class="preview-panel" id="preview">
+          <div class="empty">
+            <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div>
+            <h4>Select a message</h4>
+            <p>Choose an email from the list to view its contents.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="notification" class="notification"></div>
+
+<script>
+function filterChip(el, type){
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const cards = document.querySelectorAll('.mail-card');
+  cards.forEach(card => {
+    let show = true;
+    if (type === 'unread') show = card.classList.contains('unread');
+    if (type === 'today'){
+      const t = card.querySelector('.time')?.innerText || '';
+      show = /:/.test(t);
+    }
+    card.style.display = show ? '' : 'none';
+  });
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

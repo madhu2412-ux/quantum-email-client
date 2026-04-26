@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Quantum Mail — Sign in</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="login">
+<div class="auth-shell">
+  <div class="form-box">
+    <div class="brand-row">
+      <div class="brand-mark">Q</div>
+      <div>
+        <div class="brand-name">Quantum Mail</div>
+        <div class="brand-sub">Secure · Encrypted Messaging</div>
+      </div>
+    </div>
+
+    <h2>Welcome back</h2>
+    <p class="hint">Sign in to access your encrypted inbox.</p>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" placeholder="your.username" autocomplete="username"/>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="login()">
+      Sign in
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+    <p id="error"></p>
+
+    <p class="meta">New to Quantum Mail? <a href="register.html">Create an account</a></p>
+  </div>
+</div>
+<script src="ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

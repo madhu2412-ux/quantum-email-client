@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Compose — Quantum Mail</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="compose">
+<div id="loader"><div class="loader-circle"></div></div>
+<div id="particles"></div>
+
+<div class="app">
+  <aside class="sidebar"></aside>
+  <section class="main">
+    <header class="topbar"></header>
+    <div class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">New message</h1>
+          <p class="page-subtitle">Compose a secure, encrypted message.</p>
+        </div>
+      </div>
+
+      <div class="compose-card">
+        <div class="field">
+          <label for="to">To</label>
+          <input id="to" placeholder="recipient@example.com"/>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" placeholder="What's this about?"/>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Write your message…"></textarea>
+        </div>
+
+        <div class="compose-actions">
+          <div class="left-actions">
+            <button class="icon-btn" title="Attach (demo)" onclick="showToast('Attachments coming soon','info')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <button class="icon-btn" title="Encrypt (on)" onclick="showToast('Quantum encryption active','success')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
+          </div>
+          <div style="display:flex;gap:8px">
+            <a class="btn btn-ghost" href="inbox.html">Cancel</a>
+            <button id="sendBtn" class="btn btn-primary" onclick="sendMail()">
+              Send
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="notification" class="notification"></div>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="ui.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
